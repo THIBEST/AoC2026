@@ -1,0 +1,7 @@
+# Advent of Code personal inputs
+Inputs/
+*.txt
+
+# Xcode personal user state (includes xcschememanagement.plist)
+xcuserdata/
+.DS_Store
