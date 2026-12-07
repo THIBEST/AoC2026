@@ -1,3 +1,3 @@
 import Foundation
 
-print("Hello, World!")
+Day01().run()
