@@ -15,22 +15,7 @@
     { "path": "README.md" },
     { "kind": "folder", "path": "Inputs", "target-membership": [ "MyTool" ] },
     { "kind": "folder", "path": "src", "target-membership": [ "MyTool", "MyToolTests" ] },
-    {
-      "kind": "folder",
-      "path": "Tests",
-      "target-membership": [
-        "MyTool",
-        "MyToolTests",
-      ],
-      "membership-exceptions": [
-        {
-          "target": "MyTool",
-          "exclusions": [
-            "Day01Tests.swift",
-          ],
-        },
-      ],
-    },
+    { "kind": "folder", "path": "Tests", "target-membership": [ "MyToolTests" ] },
     { "path": "<PRODUCTS>/MyTool", "id": "D249ADEC30C60AB700EFE52B", "type": "compiled.mach-o.executable", "index": false },
     { "path": "<PRODUCTS>/MyToolTests.xctest", "id": "D249ADF130C60B5900EFE52B", "type": "wrapper.cfbundle", "index": false },
   ],
