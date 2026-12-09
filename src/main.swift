@@ -1,3 +1,3 @@
 import Foundation
 
-Day02().run()
+Day03().run()
