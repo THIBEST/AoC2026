@@ -1,5 +1,3 @@
-import Foundation
-
 struct Day02: AdventDay {
     static let day = 2
 
