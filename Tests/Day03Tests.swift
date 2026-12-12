@@ -1,7 +1,15 @@
 import Testing
 
 struct Day03Tests {
-    let testInputAngles = """
+    struct TestCase: Sendable, CustomTestStringConvertible {
+        let name: String
+        let grid: String
+        let expected: Int
+
+        var testDescription: String { "\(name) (attendu: \(expected))" }
+    }
+
+    static let gridAngles = """
         #...#
         .....
         .....
@@ -9,185 +17,212 @@ struct Day03Tests {
         #...#
         """
 
-    @Test func testPart1() {
-        var day = Day03(input: testInputAngles)
-        #expect(day.part1() == 1)
+    // MARK: - Part 1
 
-        let testInput2 = """
-            .#..#
-            .....
-            .....
-            .#..#
-            .....
-            """
-        day = Day03(input: testInput2)
-        #expect(day.part1() == 1)
+    static let part1Cases: [TestCase] = [
+        TestCase(name: "Angles", grid: gridAngles, expected: 1),
+        TestCase(
+            name: "Offset square",
+            grid: """
+                .#..#
+                .....
+                .....
+                .#..#
+                .....
+                """,
+            expected: 1
+        ),
+        TestCase(
+            name: "Small square",
+            grid: """
+                .....
+                .....
+                .##..
+                .##..
+                .....
+                """,
+            expected: 1
+        ),
+        TestCase(
+            name: "Dense grid 1",
+            grid: """
+                #.###
+                .##.#
+                ##.##
+                .#.#.
+                .##.#
+                """,
+            expected: 1
+        ),
+        TestCase(
+            name: "Small square in a big one",
+            grid: """
+                #..#
+                .##.
+                .##.
+                #..#
+                """,
+            expected: 2
+        ),
+        TestCase(
+            name: "Mixed grid",
+            grid: """
+                #...#
+                .....
+                ..#.#
+                .....
+                #.#.#
+                """,
+            expected: 2
+        ),
+        TestCase(
+            name: "Big grid 7x7",
+            grid: """
+                #...#..
+                .......
+                ..#...#
+                .......
+                #...#..
+                .......
+                ..#...#
+                """,
+            expected: 2
+        ),
+        TestCase(
+            name: "Dense grid 2",
+            grid: """
+                .##..
+                .##.#
+                .....
+                #.##.
+                ..##.
+                """,
+            expected: 2
+        ),
+        TestCase(
+            name: "Multiple 3x3 squares",
+            grid: """
+                #.#.#
+                .....
+                #.#.#
+                .....
+                #.#.#
+                """,
+            expected: 5
+        ),
+        TestCase(
+            name: "Full grid",
+            grid: """
+                #####
+                #####
+                #####
+                #####
+                #####
+                """,
+            expected: 30
+        ),
+    ]
 
-        let testInput3 = """
-            .#..#
-            .....
-            .....
-            .#..#
-            .....
-            """
-        day = Day03(input: testInput3)
-        #expect(day.part1() == 1)
-
-        let testInput4 = """
-            #.###
-            .##.#
-            ##.##
-            .#.#.
-            .##.#
-            """
-        day = Day03(input: testInput4)
-        #expect(day.part1() == 1)
-
-        let testInput5 = """
-            #..#
-            .##.
-            .##.
-            #..#
-            """
-        day = Day03(input: testInput5)
-        #expect(day.part1() == 2)
-
-        let testInput6 = """
-            #...#
-            .....
-            ..#.#
-            .....
-            #.#.#
-            """
-        day = Day03(input: testInput6)
-        #expect(day.part1() == 2)
-
-        let testInput7 = """
-            #...#..
-            .......
-            ..#...#
-            .......
-            #...#..
-            .......
-            ..#...#
-            """
-        day = Day03(input: testInput7)
-        #expect(day.part1() == 2)
-
-        let testInput8 = """
-            .##..
-            .##.#
-            .....
-            #.##.
-            ..##.
-            """
-        day = Day03(input: testInput8)
-        #expect(day.part1() == 2)
-
-        let testInput9 = """
-            #.#.#
-            .....
-            #.#.#
-            .....
-            #.#.#
-            """
-
-        day = Day03(input: testInput9)
-        #expect(day.part1() == 5)
-
-        let testInput10 = """
-            #####
-            #####
-            #####
-            #####
-            #####
-            """
-        day = Day03(input: testInput10)
-        #expect(day.part1() == 30)
+    @Test("Part 1", arguments: part1Cases)
+    func testPart1(testCase: TestCase) {
+        let day = Day03(input: testCase.grid)
+        #expect(day.part1() == testCase.expected)
     }
 
-    @Test func testPart2() {
-        var day = Day03(input: testInputAngles)
-        let res = day.part2()
-        print("res \(res)")
-        #expect(res == 1)
+    // MARK: - Part 2
 
-        let testInput2 = """
-            .#...
-            ....#
-            .....
-            #....
-            ...#.
-            """
-        day = Day03(input: testInput2)
-        #expect(day.part2() == 1)
-
-        let testInput3 = """
-            ..#..
-            .....
-            #...#
-            .....
-            ..#..
-            """
-        day = Day03(input: testInput3)
-        #expect(day.part2() == 1)
-
-        let testInput4 = """
-            ....#..
-            .......
-            #......
-            .......
-            ......#
-            .......
-            ..#....
-            """
-        day = Day03(input: testInput4)
-        #expect(day.part2() == 1)
-
-        let testInput5 = """
-            #..#..#
-            .......
-            .......
-            #..#..#
-            .......
-            .......
-            #..#..#
-            """
-        day = Day03(input: testInput5)
-        #expect(day.part2() == 6)
-
-        let testInput6 = """
-            ..#....
-            ....#..
-            .#....#
-            ...#...
-            #....#.
-            ..#....
-            ....#..
-            """
-        day = Day03(input: testInput6)
-        #expect(day.part2() == 6)
-
-        let testInput7 = """
-            #.###
-            .##.#
-            ##.##
-            .#.#.
-            .##.#
-            """
-        day = Day03(input: testInput7)
-        #expect(day.part2() == 5)
-
-        let testInput8 = """
-            #######
-            #######
-            #######
-            #######
-            #######
-            #######
-            #######
-            """
-        day = Day03(input: testInput8)
-        #expect(day.part2() == 196)
+    static let part2Cases: [TestCase] = [
+        TestCase(name: "Angles", grid: gridAngles, expected: 1),
+        TestCase(
+            name: "Offset diamond",
+            grid: """
+                .#...
+                ....#
+                .....
+                #....
+                ...#.
+                """,
+            expected: 1
+        ),
+        TestCase(
+            name: "Centred diamond",
+            grid: """
+                ..#..
+                .....
+                #...#
+                .....
+                ..#..
+                """,
+            expected: 1
+        ),
+        TestCase(
+            name: "4x4 diamond in 7x7 grid",
+            grid: """
+                ....#..
+                .......
+                #......
+                .......
+                ......#
+                .......
+                ..#....
+                """,
+            expected: 1
+        ),
+        TestCase(
+            name: "Multiple 4x4 diamonds (squares) in a 7x7 grid",
+            grid: """
+                #..#..#
+                .......
+                .......
+                #..#..#
+                .......
+                .......
+                #..#..#
+                """,
+            expected: 6
+        ),
+        TestCase(
+            name: "Dense grid",
+            grid: """
+                ..#....
+                ....#..
+                .#....#
+                ...#...
+                #....#.
+                ..#....
+                ....#..
+                """,
+            expected: 6
+        ),
+        TestCase(
+            name: "Very dense grid",
+            grid: """
+                #.###
+                .##.#
+                ##.##
+                .#.#.
+                .##.#
+                """,
+            expected: 5
+        ),
+        TestCase(
+            name: "Full grid",
+            grid: """
+                #######
+                #######
+                #######
+                #######
+                #######
+                #######
+                #######
+                """,
+            expected: 196
+        )
+    ]
+    
+    @Test("Part 2", arguments: part2Cases)
+    func testPart2(testCase: TestCase) {
+        let day = Day03(input: testCase.grid)
+        #expect(day.part2() == testCase.expected)
     }
 }
